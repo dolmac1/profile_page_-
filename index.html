@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | Frontend Developer</title>
+  <meta name="description" content="홍길동의 개발자 웹 이력서 — Frontend Developer" />
+  <meta property="og:title" content="홍길동 | Frontend Developer" />
+  <meta property="og:description" content="React, JavaScript, Tailwind CSS를 다루는 프론트엔드 개발자입니다." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            accent:  '#10B981',
+            hover:   '#2563EB',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- 스크롤 진행률 바 -->
+  <div id="progress-bar"></div>
+
+  <!-- ===== 네비게이션 ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-bold text-primary">HGD.dev</a>
+
+      <!-- 데스크탑 메뉴 -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#skills"     class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects"   class="nav-link">Projects</a></li>
+        <li><a href="#education"  class="nav-link">Education</a></li>
+        <li><a href="#contact"    class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- 다크모드 토글 -->
+        <button id="dark-toggle" aria-label="다크모드 토글"
+          class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-blue-100 dark:hover:bg-gray-600 transition-colors">
+          <span id="dark-icon">🌙</span>
+        </button>
+
+        <!-- 햄버거 메뉴 (모바일) -->
+        <button id="hamburger" aria-label="메뉴 열기"
+          class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5">
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+          <span class="ham-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium">
+        <li><a href="#skills"     class="nav-link mobile-nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link mobile-nav-link">Experience</a></li>
+        <li><a href="#projects"   class="nav-link mobile-nav-link">Projects</a></li>
+        <li><a href="#education"  class="nav-link mobile-nav-link">Education</a></li>
+        <li><a href="#contact"    class="nav-link mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-16 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/3 right-1/4 w-[300px] h-[300px] bg-emerald-500/8 dark:bg-emerald-500/4 rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-3xl text-center fade-in relative z-10">
+      <p class="text-primary font-semibold tracking-widest text-sm uppercase mb-4">Frontend Developer</p>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        안녕하세요,<br />
+        <span class="gradient-text">홍길동</span>입니다.
+      </h1>
+      <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400 mb-10 leading-relaxed">
+        React와 JavaScript로 사용자 경험을 설계하는 프론트엔드 개발자입니다.<br class="hidden md:block" />
+        깔끔한 코드와 직관적인 UI에 집중합니다.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="btn-primary">연락하기</a>
+        <a href="#projects" class="btn-outline">프로젝트 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section-wrapper">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="section-title fade-in">Skills</h2>
+      <p class="section-sub fade-in">주로 사용하는 기술 스택입니다.</p>
+
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <!-- Frontend -->
+        <div class="skill-card fade-in">
+          <h3 class="skill-group-title">Frontend</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="badge">HTML5</span>
+            <span class="badge">CSS3</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">TypeScript</span>
+            <span class="badge">React</span>
+            <span class="badge">Next.js</span>
+            <span class="badge">Tailwind CSS</span>
+          </div>
+        </div>
+        <!-- Backend -->
+        <div class="skill-card fade-in">
+          <h3 class="skill-group-title">Backend</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="badge">Node.js</span>
+            <span class="badge">Express</span>
+            <span class="badge">REST API</span>
+            <span class="badge">GraphQL</span>
+          </div>
+        </div>
+        <!-- Database -->
+        <div class="skill-card fade-in">
+          <h3 class="skill-group-title">Database</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="badge">MySQL</span>
+            <span class="badge">MongoDB</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">Redis</span>
+          </div>
+        </div>
+        <!-- Tools -->
+        <div class="skill-card fade-in">
+          <h3 class="skill-group-title">Tools</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="badge">Git</span>
+            <span class="badge">GitHub</span>
+            <span class="badge">VS Code</span>
+            <span class="badge">Figma</span>
+            <span class="badge">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="section-wrapper bg-gray-100 dark:bg-gray-900">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="section-title fade-in">Experience</h2>
+      <p class="section-sub fade-in">주요 경력 사항입니다.</p>
+
+      <div class="timeline mt-12">
+
+        <!-- 항목 1 -->
+        <div class="timeline-item slide-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-period">2023.03 — 현재</span>
+            <h3 class="timeline-company">테크스타트업 주식회사</h3>
+            <p class="timeline-role">Frontend Developer</p>
+            <ul class="timeline-list">
+              <li>React 기반 SaaS 대시보드 UI 설계 및 개발</li>
+              <li>TypeScript 마이그레이션으로 런타임 오류 40% 감소</li>
+              <li>Tailwind CSS 디자인 시스템 구축 및 컴포넌트 라이브러리 운영</li>
+              <li>Lighthouse 성능 점수 68 → 94점 개선</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 항목 2 -->
+        <div class="timeline-item slide-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-period">2021.07 — 2023.02</span>
+            <h3 class="timeline-company">디지털에이전시 코리아</h3>
+            <p class="timeline-role">Web Publisher → Junior Frontend Developer</p>
+            <ul class="timeline-list">
+              <li>반응형 랜딩 페이지 30여 개 퍼블리싱</li>
+              <li>JavaScript 인터랙션 및 GSAP 애니메이션 적용</li>
+              <li>크로스 브라우저 호환성 이슈 해결 및 QA 담당</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 항목 3 -->
+        <div class="timeline-item slide-in">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-period">2021.01 — 2021.06</span>
+            <h3 class="timeline-company">스타트업 인턴십</h3>
+            <p class="timeline-role">Frontend Intern</p>
+            <ul class="timeline-list">
+              <li>Vue.js 기반 쇼핑몰 프론트엔드 개발 보조</li>
+              <li>REST API 연동 및 상태 관리(Vuex) 학습</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="section-wrapper">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="section-title fade-in">Projects</h2>
+      <p class="section-sub fade-in">개인 및 팀 프로젝트입니다.</p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+
+        <!-- 프로젝트 카드 1 -->
+        <div class="project-card fade-in">
+          <div class="project-thumbnail">
+            <img src="https://picsum.photos/seed/shopflow/600/280" alt="ShopFlow 프로젝트 썸네일" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex flex-wrap gap-1 mb-3">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">MongoDB</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">ShopFlow — E-Commerce Platform</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+              React + Node.js 풀스택 쇼핑몰. JWT 인증, 결제 연동, 실시간 재고 관리 기능 포함.
+            </p>
+            <div class="flex gap-3 text-sm">
+              <a href="#" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 카드 2 -->
+        <div class="project-card fade-in">
+          <div class="project-thumbnail">
+            <img src="https://picsum.photos/seed/taskboard/600/280" alt="TaskBoard 프로젝트 썸네일" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex flex-wrap gap-1 mb-3">
+              <span class="tech-badge">Next.js</span>
+              <span class="tech-badge">TypeScript</span>
+              <span class="tech-badge">Supabase</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">TaskBoard — 칸반 보드 앱</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+              Drag & Drop 칸반 보드. 실시간 협업, 태그 필터링, 마감일 알림 기능.
+            </p>
+            <div class="flex gap-3 text-sm">
+              <a href="#" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 카드 3 -->
+        <div class="project-card fade-in">
+          <div class="project-thumbnail">
+            <img src="https://picsum.photos/seed/weathernow/600/280" alt="WeatherNow 프로젝트 썸네일" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex flex-wrap gap-1 mb-3">
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">OpenAPI</span>
+              <span class="tech-badge">CSS3</span>
+            </div>
+            <h3 class="font-bold text-lg mb-2">WeatherNow — 날씨 앱</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+              OpenWeatherMap API 활용 날씨 앱. 위치 기반 현재/주간 예보, 애니메이션 UI.
+            </p>
+            <div class="flex gap-3 text-sm">
+              <a href="#" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION & CERTIFICATIONS ===== -->
+  <section id="education" class="section-wrapper bg-gray-100 dark:bg-gray-900">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="section-title fade-in">Education & Certifications</h2>
+
+      <div class="grid md:grid-cols-2 gap-8 mt-12">
+        <!-- 학력 -->
+        <div class="fade-in">
+          <h3 class="text-primary font-semibold uppercase tracking-widest text-xs mb-6">학력</h3>
+          <div class="edu-card">
+            <p class="text-xs text-gray-400 mb-1">2017.03 — 2021.02</p>
+            <h4 class="font-bold text-lg">한국대학교</h4>
+            <p class="text-gray-500 dark:text-gray-400 text-sm">컴퓨터공학과 (학사)</p>
+          </div>
+        </div>
+
+        <!-- 자격증 -->
+        <div class="fade-in">
+          <h3 class="text-primary font-semibold uppercase tracking-widest text-xs mb-6">자격증</h3>
+          <div class="flex flex-col gap-4">
+            <div class="edu-card">
+              <p class="text-xs text-gray-400 mb-1">2022.08 취득</p>
+              <h4 class="font-bold">정보처리기사</h4>
+              <p class="text-sm text-gray-500 dark:text-gray-400">한국산업인력공단</p>
+            </div>
+            <div class="edu-card">
+              <p class="text-xs text-gray-400 mb-1">2023.05 취득</p>
+              <h4 class="font-bold">AWS Certified Developer – Associate</h4>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Amazon Web Services</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section-wrapper">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="section-title fade-in">Contact</h2>
+      <p class="section-sub fade-in">언제든지 연락주세요. 빠르게 회신 드리겠습니다.</p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12 fade-in">
+        <a href="mailto:hong@example.com" class="contact-card">
+          <span class="text-2xl">✉️</span>
+          <div>
+            <p class="text-xs text-gray-400 mb-0.5">Email</p>
+            <p class="font-semibold">hong@example.com</p>
+          </div>
+        </a>
+        <a href="https://github.com/honggildong" target="_blank" rel="noopener" class="contact-card">
+          <span class="text-2xl">🐙</span>
+          <div>
+            <p class="text-xs text-gray-400 mb-0.5">GitHub</p>
+            <p class="font-semibold">github.com/honggildong</p>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/honggildong" target="_blank" rel="noopener" class="contact-card">
+          <span class="text-2xl">💼</span>
+          <div>
+            <p class="text-xs text-gray-400 mb-0.5">LinkedIn</p>
+            <p class="font-semibold">linkedin.com/in/honggildong</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="py-8 text-center text-sm text-gray-400 dark:text-gray-600 border-t border-gray-200 dark:border-gray-800">
+    <p>© 2024 홍길동. Built with HTML, Tailwind CSS & JavaScript.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
